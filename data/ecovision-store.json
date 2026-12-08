@@ -1,0 +1,255 @@
+{
+  "scans": {
+    "5497db13-b866-4df7-b48e-4839eec8ed46": {
+      "scanId": "5497db13-b866-4df7-b48e-4839eec8ed46",
+      "imageHash": "d10b56b05317bff1c3538c417a0befaabe9eb88fabfcd8331b00b56fdc5b58c8",
+      "createdAt": "2026-09-12T11:54:13.840Z",
+      "verified": false,
+      "verificationAt": null,
+      "pointsAwarded": 0,
+      "duplicatePreviouslyVerified": false,
+      "analysis": {
+        "item": "crushed plastic bottle",
+        "category": "Plastic",
+        "isWaste": true,
+        "material": "PET plastic",
+        "brand": "Not visible",
+        "recyclable": true,
+        "confidence": 95,
+        "bin": "Plastic Recycling Bin",
+        "instructions": "Empty any remaining liquid, ensure the cap is securely attached if accepted locally, and place in the plastic recycling bin.",
+        "reason": "The item is an empty, crushed single-use plastic beverage bottle ready for recycling.",
+        "reuseSuggestion": "Can be cut and used as a small funnel or seedling starter pot.",
+        "potentialEcoPoints": 15
+      }
+    },
+    "8d158cfb-cbc7-40b2-b7ae-b24f9142addb": {
+      "scanId": "8d158cfb-cbc7-40b2-b7ae-b24f9142addb",
+      "imageHash": "2c6eee057a6a4407bde0ff21f4d1c6e3d1ccf28fb82e4d784333823030032f6b",
+      "createdAt": "2026-09-12T11:56:21.146Z",
+      "verified": false,
+      "verificationAt": null,
+      "pointsAwarded": 0,
+      "duplicatePreviouslyVerified": false,
+      "analysis": {
+        "item": "Coca-Cola bottle",
+        "category": "Other",
+        "isWaste": false,
+        "material": "PET plastic",
+        "brand": "Coca-Cola",
+        "recyclable": true,
+        "confidence": 95,
+        "bin": "Not Applicable",
+        "instructions": "Item appears to be a full, unopened product photo rather than waste. When empty, rinse and recycle.",
+        "reason": "This is a studio product photograph of an unopened beverage bottle, not discarded physical waste.",
+        "reuseSuggestion": "Not applicable.",
+        "potentialEcoPoints": 0
+      }
+    },
+    "34d47c08-1a73-4778-b008-0b2edfd80e94": {
+      "scanId": "34d47c08-1a73-4778-b008-0b2edfd80e94",
+      "imageHash": "009cd108f2d01c645c6e632844149df5feebe9b4c041b9446cf5d2d5777538aa",
+      "createdAt": "2026-09-12T11:59:05.942Z",
+      "verified": false,
+      "verificationAt": null,
+      "pointsAwarded": 0,
+      "duplicatePreviouslyVerified": false,
+      "analysis": {
+        "item": "Person",
+        "category": "Other",
+        "isWaste": false,
+        "material": "Unknown material",
+        "brand": "Not visible",
+        "recyclable": false,
+        "confidence": 98,
+        "bin": "Not Applicable",
+        "instructions": "No disposal needed. The image contains a person, not waste.",
+        "reason": "The main subject is a living human being, not discarded physical waste.",
+        "reuseSuggestion": "Not applicable.",
+        "potentialEcoPoints": 0
+      }
+    },
+    "3e260801-4c7c-4be4-89da-64322d96e252": {
+      "scanId": "3e260801-4c7c-4be4-89da-64322d96e252",
+      "imageHash": "4ecdee7e25ca5cb8fa765ca029b5a5e910be90689a30cf407e8ecddd55ad085d",
+      "createdAt": "2026-09-12T12:00:07.783Z",
+      "verified": false,
+      "verificationAt": null,
+      "pointsAwarded": 0,
+      "duplicatePreviouslyVerified": false,
+      "analysis": {
+        "item": "Printed study paper / document",
+        "category": "Other",
+        "isWaste": false,
+        "material": "Paper",
+        "brand": "Not visible",
+        "recyclable": true,
+        "confidence": 95,
+        "bin": "Not Applicable",
+        "instructions": "Keep for study reference. If no longer needed in the future, recycle in a clean dry paper bin.",
+        "reason": "The sheets of paper appear to be active study or practice exam materials currently in use, not discarded waste.",
+        "reuseSuggestion": "Not applicable.",
+        "potentialEcoPoints": 0
+      }
+    },
+    "2131a75e-2710-4529-b62a-c23c43305148": {
+      "scanId": "2131a75e-2710-4529-b62a-c23c43305148",
+      "imageHash": "d10b56b05317bff1c3538c417a0befaabe9eb88fabfcd8331b00b56fdc5b58c8",
+      "createdAt": "2026-09-12T12:27:36.513Z",
+      "verified": false,
+      "verificationAt": null,
+      "pointsAwarded": 0,
+      "duplicatePreviouslyVerified": false,
+      "analysis": {
+        "item": "Crushed plastic bottle",
+        "category": "Plastic",
+        "isWaste": true,
+        "material": "PET plastic",
+        "brand": "Not visible",
+        "recyclable": true,
+        "confidence": 95,
+        "bin": "Plastic Recycling Bin",
+        "instructions": "Ensure it is empty and dry, keep cap securely on, and place in the plastic recycling bin.",
+        "reason": "The item is an empty, crushed single-use plastic water bottle clearly ready for disposal or recycling.",
+        "reuseSuggestion": "Cut the bottom off to use as a small seedling starter pot or simple funnel.",
+        "potentialEcoPoints": 15
+      }
+    },
+    "00ec9756-c068-4ebc-83a2-a1d4148f6e73": {
+      "scanId": "00ec9756-c068-4ebc-83a2-a1d4148f6e73",
+      "imageHash": "1b0e3d6ee9791f9b21f20a2917d8d2d2ba331e866850cb15a6c877d21df2b0ca",
+      "createdAt": "2026-09-12T12:31:14.014Z",
+      "verified": false,
+      "verificationAt": null,
+      "pointsAwarded": 0,
+      "duplicatePreviouslyVerified": false,
+      "analysis": {
+        "item": "Reusable water jug",
+        "category": "Other",
+        "isWaste": false,
+        "material": "Polycarbonate or PET plastic",
+        "brand": "Not visible",
+        "recyclable": true,
+        "confidence": 95,
+        "bin": "Not Applicable",
+        "instructions": "This item is a reusable household water container currently in use; keep using or return to your local water supplier for refill.",
+        "reason": "The large water dispenser jug contains an intake tube and appears to be in active household use rather than discarded waste.",
+        "reuseSuggestion": "Not applicable.",
+        "potentialEcoPoints": 0
+      }
+    },
+    "67bc92b4-45a1-4735-b57c-1667f985be48": {
+      "scanId": "67bc92b4-45a1-4735-b57c-1667f985be48",
+      "originalHash": "f129636935222affa839c316386e94c2fd46e5e44d7071f95c8489efc70e6134",
+      "analysis": {
+        "item": "Overflowing trash bin with mixed waste",
+        "category": "Mixed",
+        "isWaste": true,
+        "material": "Mixed materials (plastic, paper)",
+        "brand": "Not detected",
+        "recyclable": true,
+        "confidence": 95,
+        "bin": "Segregation station / Recycling and General Waste",
+        "instructions": "Sort the contents into proper categories: place clean plastic bottles into plastic recycling, paper into paper recycling, and non-recyclable items into general waste.",
+        "reason": "The items are discarded into and overflowing from a rubbish bin, indicating discarded refuse.",
+        "reuseSuggestion": "Intact plastic bottles can be washed and repurposed as simple watering tools or storage containers.",
+        "potentialEcoPoints": 15
+      },
+      "duplicate": false,
+      "verified": false,
+      "awardedPoints": 0,
+      "createdAt": "2026-11-29T08:01:54.449Z"
+    },
+    "20d342b7-0cca-4e27-8e05-4f3bda01aea9": {
+      "scanId": "20d342b7-0cca-4e27-8e05-4f3bda01aea9",
+      "originalHash": "f129636935222affa839c316386e94c2fd46e5e44d7071f95c8489efc70e6134",
+      "analysis": {
+        "item": "Trash bin",
+        "category": "Other",
+        "isWaste": false,
+        "material": "Plastic",
+        "brand": "",
+        "recyclable": true,
+        "confidence": 95,
+        "bin": "General Waste",
+        "instructions": "Dispose of the bin in general waste or a plastic recycling stream when it is no longer functional.",
+        "reason": "The main object is a container used for holding waste, not the waste itself. It is a functional household item.",
+        "reuseSuggestion": "Repurpose as a storage container for tools, toys, or office supplies.",
+        "potentialEcoPoints": 0
+      },
+      "duplicate": false,
+      "verified": false,
+      "awardedPoints": 0,
+      "createdAt": "2026-11-29T08:11:50.609Z"
+    },
+    "4e65d75e-ccaa-425a-9c10-a6605c13c83b": {
+      "scanId": "4e65d75e-ccaa-425a-9c10-a6605c13c83b",
+      "originalHash": "ec419801333993f5e9bd73c8ec25393984c588bbad598044b4971a01a3c41063",
+      "analysis": {
+        "item": "Banana peels",
+        "category": "Organic",
+        "isWaste": true,
+        "material": "Organic matter",
+        "brand": "",
+        "recyclable": true,
+        "confidence": 95,
+        "bin": "Compost or Green Waste",
+        "instructions": "Place in a compost bin or organic waste collection. Ensure they are not mixed with non-organic materials.",
+        "reason": "The image shows discarded banana peels, which are organic food waste.",
+        "reuseSuggestion": "Compost the peels to create nutrient-rich soil for gardening.",
+        "potentialEcoPoints": 10
+      },
+      "duplicate": false,
+      "verified": true,
+      "awardedPoints": 10,
+      "createdAt": "2026-11-29T08:12:32.265Z",
+      "verifiedAt": "2026-11-29T08:13:20.803Z",
+      "verification": {
+        "verified": true,
+        "confidence": 95,
+        "reason": "The image clearly shows a hand depositing the banana peel into a kitchen waste bin, which is an appropriate destination for organic waste."
+      },
+      "proofHash": "cbf980e734c2d5b827ca6f0efcaa1e82ffc8d8ea3d25bcd363272a2e64b7e614"
+    },
+    "ad163c82-e91a-4a45-8a61-094befc83f4f": {
+      "scanId": "ad163c82-e91a-4a45-8a61-094befc83f4f",
+      "originalHash": "effbdc6cb7c9ef741e533687c3bcec7f70d3a79e2697f4ff7b205603e97374a1",
+      "analysis": {
+        "item": "Eco-themed sticker sheet",
+        "category": "Paper",
+        "isWaste": false,
+        "material": "Paper",
+        "brand": "",
+        "recyclable": true,
+        "confidence": 95,
+        "bin": "Recycling",
+        "instructions": "These are clean, intact product stickers being displayed. They are not waste. If they are eventually discarded, separate the paper backing from any plastic film if possible, and place the paper in the recycling bin according to local guidelines.",
+        "reason": "The image shows a clean, intact sheet of promotional stickers, which is a product being displayed, not discarded litter.",
+        "reuseSuggestion": "Use the stickers for labeling, decoration, or educational displays.",
+        "potentialEcoPoints": 0
+      },
+      "duplicate": false,
+      "verified": false,
+      "awardedPoints": 0,
+      "createdAt": "2026-12-08T10:45:54.379Z"
+    }
+  },
+  "verifiedHashes": [
+    "ec419801333993f5e9bd73c8ec25393984c588bbad598044b4971a01a3c41063"
+  ],
+  "hotspots": [
+    {
+      "id": "hotspot-e23b8f12-8a27-44f1-bc5c-e3d71a7728ed",
+      "title": "KOTLA MUBARAKPUR",
+      "description": "SEWAGE AREA AND SO MUCH PLASTIC WRAPPERS,SANITARY,AND MANY WASTAGE THROWN ON ROADS",
+      "severity": "Medium",
+      "location": "GPS 28.573696, 77.222841",
+      "coordinates": {
+        "latitude": 28.573696,
+        "longitude": 77.222841
+      },
+      "createdAt": "2026-09-12T13:29:28.936Z"
+    }
+  ],
+  "recyclerListings": []
+}
