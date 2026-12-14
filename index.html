@@ -20,6 +20,165 @@
   >
 
   <link rel="stylesheet" href="style.css">
+
+  <!-- COMMUNITY IMPACT STYLES -->
+  <style>
+    .community-impact-section {
+      margin-top: 28px;
+    }
+
+    .community-impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .community-stat-card {
+      background: #ffffff;
+      border: 1px solid #e3eee5;
+      border-radius: 16px;
+      padding: 17px 12px;
+      min-width: 0;
+    }
+
+    .community-stat-icon {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .community-stat-card strong {
+      display: block;
+      font-size: clamp(20px, 4vw, 28px);
+      color: #176b43;
+      overflow-wrap: anywhere;
+    }
+
+    .community-stat-card span {
+      display: block;
+      font-size: 12px;
+      color: #64746a;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .community-live-note {
+      margin-top: 12px;
+      color: #718077;
+      font-size: 12px;
+    }
+
+    .community-review-card {
+      background: #ffffff;
+      border: 1px solid #e3eee5;
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    .community-review-card h3 {
+      margin-bottom: 6px;
+    }
+
+    .community-review-form {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .community-review-form label {
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #34483a;
+    }
+
+    .community-review-form input,
+    .community-review-form textarea,
+    .community-review-form select {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #dce8de;
+      border-radius: 11px;
+      padding: 12px;
+      font: inherit;
+      font-size: 14px;
+      background: #fbfdfb;
+      color: #26372b;
+    }
+
+    .community-review-form textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .community-review-status {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #64746a;
+      margin-top: 10px;
+    }
+
+    .community-review-status.error {
+      color: #b42318;
+    }
+
+    .community-review-status.success {
+      color: #176b43;
+    }
+
+    .community-reviews-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .community-review-item {
+      padding: 14px;
+      background: #f7faf7;
+      border: 1px solid #e7eee8;
+      border-radius: 13px;
+    }
+
+    .community-review-item strong {
+      color: #244d32;
+      font-size: 14px;
+    }
+
+    .community-review-stars {
+      color: #e6a400;
+      letter-spacing: 2px;
+      margin: 5px 0;
+    }
+
+    .community-review-item p {
+      color: #526257;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+      margin: 0;
+    }
+
+    .community-empty {
+      padding: 15px;
+      text-align: center;
+      color: #758278;
+      font-size: 13px;
+      background: #f8faf8;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .community-impact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .community-stat-card:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -84,7 +243,7 @@
       </div>
     </section>
 
-    <!-- LIVE IMPACT -->
+    <!-- PERSONAL IMPACT -->
     <section class="section-block">
       <div class="section-heading">
         <div>
@@ -115,6 +274,122 @@
           <div><strong id="wasteSaved">0.00 kg</strong><span>Estimated Diverted</span></div>
         </div>
       </div>
+    </section>
+
+    <!-- COMMUNITY IMPACT AND REVIEWS -->
+    <section class="section-block community-impact-section">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LIVE COMMUNITY IMPACT</p>
+          <h3>EcoVision Community</h3>
+        </div>
+        <span class="live-indicator">● LIVE DATA</span>
+      </div>
+
+      <p class="muted">
+        Platform activity and community feedback, based on recorded data.
+      </p>
+
+      <div class="community-impact-grid">
+
+        <div class="community-stat-card">
+          <div class="community-stat-icon">👥</div>
+          <strong id="communityVisitorCount">—</strong>
+          <span>Unique Browser Visits</span>
+        </div>
+
+        <div class="community-stat-card">
+          <div class="community-stat-icon">⭐</div>
+          <strong id="communityReviewCount">—</strong>
+          <span>Approved Reviews</span>
+        </div>
+
+        <div class="community-stat-card">
+          <div class="community-stat-icon">🌟</div>
+          <strong id="communityAverageRating">—</strong>
+          <span>Average Rating</span>
+        </div>
+
+      </div>
+
+      <p id="communityImpactStatus" class="community-live-note">
+        Connecting to community data...
+      </p>
+
+      <!-- REVIEW FORM -->
+      <div class="community-review-card">
+
+        <p class="eyebrow">SHARE YOUR EXPERIENCE</p>
+        <h3>Review EcoVision Bharat AI</h3>
+
+        <p class="muted">
+          Have you explored EcoVision? Share genuine feedback about your experience.
+          Reviews are checked before appearing publicly.
+        </p>
+
+        <form id="communityReviewForm" class="community-review-form">
+
+          <label>
+            Your display name
+            <input
+              id="communityReviewName"
+              type="text"
+              maxlength="60"
+              placeholder="Enter your display name"
+              required
+            >
+          </label>
+
+          <label>
+            Your rating
+            <select id="communityReviewRating" required>
+              <option value="5">★★★★★ - Excellent</option>
+              <option value="4">★★★★ - Very Good</option>
+              <option value="3">★★★ - Good</option>
+              <option value="2">★★ - Needs Improvement</option>
+              <option value="1">★ - Poor</option>
+            </select>
+          </label>
+
+          <label>
+            Your review
+            <textarea
+              id="communityReviewText"
+              maxlength="500"
+              minlength="5"
+              placeholder="Tell us what you think about EcoVision..."
+              required
+            ></textarea>
+          </label>
+
+          <button id="communityReviewSubmit" type="submit" class="primary-btn">
+            Submit Review
+          </button>
+
+        </form>
+
+        <p id="communityReviewStatus" class="community-review-status">
+          Sign in with your EcoVision account to submit a review.
+          Each account can submit one review.
+        </p>
+
+      </div>
+
+      <!-- APPROVED PUBLIC REVIEWS -->
+      <div class="community-review-card">
+
+        <p class="eyebrow">COMMUNITY FEEDBACK</p>
+        <h3>What visitors say</h3>
+
+        <div id="communityReviewsList" class="community-reviews-list">
+          <div class="community-empty">
+            Loading approved community reviews...
+          </div>
+        </div>
+
+      </div>
+
     </section>
 
     <!-- WEEKLY GOAL -->
@@ -799,7 +1074,6 @@
       <span class="guru-ai-label">AI</span>
     </div>
 
-    <!-- WELCOME -->
     <div class="guru-welcome-card">
       <div class="guru-welcome-icon">♻</div>
       <p class="eyebrow">WELCOME TO ECOVISION GURU</p>
@@ -818,7 +1092,6 @@
       </div>
     </div>
 
-    <!-- SUGGESTED QUESTIONS -->
     <div class="guru-suggestions">
       <p class="eyebrow">YOU CAN ASK ME</p>
 
@@ -843,7 +1116,6 @@
       </div>
     </div>
 
-    <!-- CHAT -->
     <div class="guru-chat-area">
 
       <div class="guru-chat-heading">
@@ -901,7 +1173,6 @@
 
     </div>
 
-    <!-- CREATOR IDENTITY -->
     <div class="guru-identity-card">
 
       <p class="eyebrow">THE VISION BEHIND GURU</p>
@@ -1022,7 +1293,7 @@
 <!-- TOAST CONTAINER -->
 <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-<!-- LEAFLET JAVASCRIPT: LOAD ONLY ONCE -->
+<!-- LEAFLET JAVASCRIPT -->
 <script
   src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
   crossorigin=""
@@ -1041,6 +1312,325 @@
 <script src="server-sync.js"></script>
 <script src="map-fix.js"></script>
 <script src="firebase-auth-ui.js"></script>
+
+<!-- COMMUNITY IMPACT FUNCTIONALITY -->
+<script>
+(function () {
+  "use strict";
+
+  const API_BASE = "";
+
+  const visitorElement = document.getElementById("communityVisitorCount");
+  const reviewCountElement = document.getElementById("communityReviewCount");
+  const ratingElement = document.getElementById("communityAverageRating");
+  const impactStatus = document.getElementById("communityImpactStatus");
+
+  const reviewForm = document.getElementById("communityReviewForm");
+  const reviewName = document.getElementById("communityReviewName");
+  const reviewRating = document.getElementById("communityReviewRating");
+  const reviewText = document.getElementById("communityReviewText");
+  const reviewStatus = document.getElementById("communityReviewStatus");
+  const reviewSubmit = document.getElementById("communityReviewSubmit");
+  const reviewsList = document.getElementById("communityReviewsList");
+
+  function setStatus(element, message, type) {
+    element.textContent = message;
+    element.className = type
+      ? "community-review-status " + type
+      : "community-review-status";
+  }
+
+  function getBrowserId() {
+    const storageKey = "ecovision_community_browser_id";
+
+    try {
+      let id = localStorage.getItem(storageKey);
+
+      if (!id) {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          id = window.crypto.randomUUID();
+        } else {
+          id = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+            const r = Math.random() * 16 | 0;
+            const v = c === "x" ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
+          });
+        }
+
+        localStorage.setItem(storageKey, id);
+      }
+
+      return id;
+    } catch (error) {
+      console.error("Browser visit storage error:", error);
+      return null;
+    }
+  }
+
+  async function registerVisit() {
+    const browserId = getBrowserId();
+
+    if (!browserId) {
+      impactStatus.textContent = "Visitor tracking is unavailable in this browser.";
+      return;
+    }
+
+    try {
+      const response = await fetch(API_BASE + "/api/community/visit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ browserId: browserId })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Visit registration failed");
+      }
+
+      await loadCommunityImpact();
+
+    } catch (error) {
+      console.error("Community visit error:", error);
+      impactStatus.textContent = "Community data is temporarily unavailable.";
+    }
+  }
+
+  async function loadCommunityImpact() {
+    try {
+      const response = await fetch(API_BASE + "/api/community/impact", {
+        method: "GET",
+        cache: "no-store"
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error("Unable to load community impact");
+      }
+
+      visitorElement.textContent =
+        Number(data.uniqueBrowserVisits || 0).toLocaleString("en-IN");
+
+      reviewCountElement.textContent =
+        Number(data.totalReviews || 0).toLocaleString("en-IN");
+
+      const average = Number(data.averageRating || 0);
+
+      ratingElement.textContent =
+        average > 0 ? average.toFixed(1) + "/5" : "—";
+
+      impactStatus.textContent =
+        "Community statistics successfully updated from the EcoVision server.";
+
+    } catch (error) {
+      console.error("Community impact error:", error);
+
+      visitorElement.textContent = "—";
+      reviewCountElement.textContent = "—";
+      ratingElement.textContent = "—";
+
+      impactStatus.textContent =
+        "Unable to connect to community statistics right now.";
+    }
+  }
+
+  function renderReviews(reviews) {
+    reviewsList.replaceChildren();
+
+    if (!Array.isArray(reviews) || reviews.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "community-empty";
+      empty.textContent = "No approved reviews yet. Be the first to share genuine feedback.";
+      reviewsList.appendChild(empty);
+      return;
+    }
+
+    reviews.forEach(function (review) {
+      const item = document.createElement("article");
+      item.className = "community-review-item";
+
+      const name = document.createElement("strong");
+      name.textContent = review.displayName || "EcoVision Visitor";
+
+      const stars = document.createElement("div");
+      stars.className = "community-review-stars";
+
+      const rating = Math.max(1, Math.min(5, Number(review.rating) || 0));
+      stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+
+      const message = document.createElement("p");
+      message.textContent = review.text || "";
+
+      item.appendChild(name);
+      item.appendChild(stars);
+      item.appendChild(message);
+
+      reviewsList.appendChild(item);
+    });
+  }
+
+  async function loadApprovedReviews() {
+    try {
+      const response = await fetch(API_BASE + "/api/community/reviews", {
+        method: "GET",
+        cache: "no-store"
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error("Unable to load reviews");
+      }
+
+      renderReviews(data.reviews || []);
+
+    } catch (error) {
+      console.error("Community reviews error:", error);
+
+      reviewsList.replaceChildren();
+
+      const errorMessage = document.createElement("div");
+      errorMessage.className = "community-empty";
+      errorMessage.textContent = "Approved reviews could not be loaded. Please try again later.";
+
+      reviewsList.appendChild(errorMessage);
+    }
+  }
+
+  async function getAuthenticatedToken() {
+    if (
+      !window.EcoVisionAuth ||
+      typeof window.EcoVisionAuth.getCurrentUser !== "function" ||
+      typeof window.EcoVisionAuth.getIdToken !== "function"
+    ) {
+      throw new Error("Authentication is not available. Please refresh the page.");
+    }
+
+    const user = window.EcoVisionAuth.getCurrentUser();
+
+    if (!user) {
+      throw new Error("Please sign in to your EcoVision account before submitting a review.");
+    }
+
+    const token = await window.EcoVisionAuth.getIdToken();
+
+    if (!token) {
+      throw new Error("Unable to verify your account. Please sign in again.");
+    }
+
+    return { user: user, token: token };
+  }
+
+  reviewForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const displayName = reviewName.value.trim();
+    const text = reviewText.value.trim();
+    const rating = Number(reviewRating.value);
+
+    if (displayName.length < 2) {
+      setStatus(reviewStatus, "Please enter a display name with at least 2 characters.", "error");
+      return;
+    }
+
+    if (text.length < 5) {
+      setStatus(reviewStatus, "Your review should contain at least 5 characters.", "error");
+      return;
+    }
+
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+      setStatus(reviewStatus, "Please select a valid rating.", "error");
+      return;
+    }
+
+    reviewSubmit.disabled = true;
+    reviewSubmit.textContent = "Submitting...";
+    setStatus(reviewStatus, "Verifying your EcoVision account...", "");
+
+    try {
+      const auth = await getAuthenticatedToken();
+
+      const response = await fetch(API_BASE + "/api/community/reviews", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + auth.token
+        },
+        body: JSON.stringify({
+          displayName: displayName,
+          rating: rating,
+          text: text
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Review submission failed.");
+      }
+
+      reviewForm.reset();
+
+      setStatus(
+        reviewStatus,
+        data.message || "Your review has been submitted and is awaiting moderation.",
+        "success"
+      );
+
+      await loadCommunityImpact();
+      await loadApprovedReviews();
+
+    } catch (error) {
+      console.error("Review submission error:", error);
+
+      setStatus(
+        reviewStatus,
+        error.message || "Unable to submit your review. Please try again.",
+        "error"
+      );
+
+    } finally {
+      reviewSubmit.disabled = false;
+      reviewSubmit.textContent = "Submit Review";
+    }
+  });
+
+  function updateReviewLoginState() {
+    if (
+      window.EcoVisionAuth &&
+      typeof window.EcoVisionAuth.getCurrentUser === "function"
+    ) {
+      const user = window.EcoVisionAuth.getCurrentUser();
+
+      if (user && !reviewName.value.trim()) {
+        reviewName.value = user.displayName || "";
+      }
+    }
+  }
+
+  async function initializeCommunity() {
+    await registerVisit();
+    await loadApprovedReviews();
+    updateReviewLoginState();
+  }
+
+  initializeCommunity();
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) {
+      loadCommunityImpact();
+      loadApprovedReviews();
+      updateReviewLoginState();
+    }
+  });
+
+  window.addEventListener("ecovision-auth-changed", updateReviewLoginState);
+
+})();
+</script>
 
 </body>
 </html>

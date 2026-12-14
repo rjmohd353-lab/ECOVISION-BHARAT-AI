@@ -11,7 +11,7 @@ const path = require("path");
 const os = require("os");
 
 // ============================================================
-// FIREBASE ADMIN SDK V14 — MODULAR IMPORTS
+// FIREBASE ADMIN SDK V14
 // ============================================================
 
 const {
@@ -21,7 +21,11 @@ const {
 } = require("firebase-admin/app");
 
 const { getAuth } = require("firebase-admin/auth");
-const { getFirestore } = require("firebase-admin/firestore");
+
+const {
+  getFirestore,
+  FieldValue
+} = require("firebase-admin/firestore");
 
 // ============================================================
 // CONFIGURATION
@@ -43,7 +47,7 @@ const MAX_FILE_SIZE = 8 * 1024 * 1024;
 const DATA_DIR = path.join(__dirname, "data");
 const STORE_FILE = path.join(DATA_DIR, "ecovision-store.json");
 
-const VERSION = "3.5";
+const VERSION = "3.7";
 
 // ============================================================
 // EXPRESS CONFIGURATION
@@ -118,13 +122,10 @@ function initializeFirebase() {
     firebaseReady = true;
     firebaseError = null;
 
-    console.log("✓ Firebase Admin SDK initialized");
-    console.log("✓ Firebase Authentication initialized");
-    console.log("✓ Firestore initialized");
-    console.log(
-      "✓ Firebase Project:",
-      serviceAccount.project_id
-    );
+    console.log("Firebase Admin SDK initialized");
+    console.log("Firebase Authentication initialized");
+    console.log("Firestore initialized");
+    console.log("Firebase Project:", serviceAccount.project_id);
 
   } catch (error) {
     firebaseReady = false;
@@ -170,7 +171,8 @@ async function requireFirebaseAuth(req, res, next) {
 
     req.user = {
       uid: decoded.uid,
-      email: decoded.email || null
+      email: decoded.email || null,
+      displayName: decoded.name || "EcoVision Citizen"
     };
 
     next();
@@ -430,8 +432,7 @@ async function generateWithGroq(
     content.push({
       type: "image_url",
       image_url: {
-        url:
-          `data:${file.mimetype};base64,${base64}`
+        url: `data:${file.mimetype};base64,${base64}`
       }
     });
   }
@@ -479,9 +480,7 @@ async function generateWithGroq(
         continue;
       }
 
-      throw new Error(
-        "Unable to connect to Groq AI."
-      );
+      throw new Error("Unable to connect to Groq AI.");
     }
 
     if (response.ok) {
@@ -572,16 +571,9 @@ function normalizeWasteAnalysis(data) {
     bin: safeString(data.bin, 80),
     instructions: safeString(data.instructions, 500),
     reason: safeString(data.reason, 500),
-    reuseSuggestion: safeString(
-      data.reuseSuggestion,
-      300
-    ),
+    reuseSuggestion: safeString(data.reuseSuggestion, 300),
     potentialEcoPoints: isWaste
-      ? clamp(
-          safeNumber(data.potentialEcoPoints),
-          5,
-          25
-        )
+      ? clamp(safeNumber(data.potentialEcoPoints), 5, 25)
       : 0
   };
 }
@@ -618,15 +610,9 @@ Rules:
 - Be conservative and accurate.
 `;
 
-  const result = await generateWithGroq(
-    prompt,
-    file,
-    0.2
-  );
+  const result = await generateWithGroq(prompt, file, 0.2);
 
-  return normalizeWasteAnalysis(
-    parseJsonResponse(result)
-  );
+  return normalizeWasteAnalysis(parseJsonResponse(result));
 }
 
 // ============================================================
@@ -654,24 +640,460 @@ Rules:
 - Do not claim certainty without visual evidence.
 `;
 
-  const result = await generateWithGroq(
-    prompt,
-    file,
-    0.1
-  );
-
+  const result = await generateWithGroq(prompt, file, 0.1);
   const data = parseJsonResponse(result);
 
   return {
     verified: safeBoolean(data.verified),
-    confidence: clamp(
-      safeNumber(data.confidence),
-      0,
-      100
-    ),
+    confidence: clamp(safeNumber(data.confidence), 0, 100),
     reason: safeString(data.reason, 500)
   };
 }
+
+// ============================================================
+// LIVE COMMUNITY IMPACT — FIRESTORE
+// ============================================================
+
+const COMMUNITY_STATS_DOC = "communityStats/impact";
+const COMMUNITY_VISITS = "communityVisits";
+const COMMUNITY_REVIEWS = "communityReviews";
+
+const communityRateLimits = new Map();
+
+function communityRateLimit(key, limit, windowMs) {
+  const now = Date.now();
+  const existing = communityRateLimits.get(key);
+
+  if (!existing || now - existing.start >= windowMs) {
+    communityRateLimits.set(key, {
+      start: now,
+      count: 1
+    });
+
+    return true;
+  }
+
+  if (existing.count >= limit) return false;
+
+  existing.count++;
+  return true;
+}
+
+function validBrowserId(value) {
+  return typeof value === "string" &&
+    /^[a-f0-9-]{36}$/i.test(value);
+}
+
+// ============================================================
+// AUTOMATIC REVIEW MODERATION
+// ============================================================
+
+function moderateReview(text) {
+  const normalized = text
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const words = normalized.match(/[\p{L}\p{N}]+/gu) || [];
+
+  if (normalized.length < 15) {
+    return {
+      approved: false,
+      reason: "Please write a more detailed review."
+    };
+  }
+
+  if (words.length < 3) {
+    return {
+      approved: false,
+      reason: "Your review needs more meaningful words."
+    };
+  }
+
+  if (/(.)\1{7,}/i.test(normalized)) {
+    return {
+      approved: false,
+      reason: "Repeated characters are not allowed."
+    };
+  }
+
+  if (/https?:\/\/|www\./i.test(normalized)) {
+    return {
+      approved: false,
+      reason: "Links are not allowed in reviews."
+    };
+  }
+
+  const uniqueWords = new Set(words);
+
+  if (
+    words.length >= 5 &&
+    uniqueWords.size / words.length < 0.4
+  ) {
+    return {
+      approved: false,
+      reason: "Your review appears repetitive."
+    };
+  }
+
+  const spamPatterns = [
+    /\bbuy followers\b/i,
+    /\bclick here\b/i,
+    /\bfree money\b/i,
+    /\bearn money fast\b/i,
+    /\bcasino\b/i,
+    /\bcrypto giveaway\b/i,
+    /\bwhatsapp me\b/i
+  ];
+
+  if (spamPatterns.some(pattern => pattern.test(normalized))) {
+    return {
+      approved: false,
+      reason: "Your review appears to contain promotional spam."
+    };
+  }
+
+  const abusiveWords = [
+    "fuck",
+    "fucking",
+    "motherfucker",
+    "bitch",
+    "asshole"
+  ];
+
+  const containsAbuse = abusiveWords.some(word =>
+    new RegExp(`\\b${word}\\b`, "i").test(normalized)
+  );
+
+  if (containsAbuse) {
+    return {
+      approved: false,
+      reason: "Please keep your review respectful."
+    };
+  }
+
+  return {
+    approved: true,
+    reason: "Review passed automatic moderation."
+  };
+}
+
+// ------------------------------------------------------------
+// PUBLIC COMMUNITY IMPACT
+// ------------------------------------------------------------
+
+app.get("/api/community/impact", async (req, res) => {
+  try {
+    if (!firebaseReady || !firestore) {
+      return res.status(503).json({
+        success: false,
+        error: "Community database unavailable."
+      });
+    }
+
+    const statsRef = firestore.doc(COMMUNITY_STATS_DOC);
+
+    const [statsSnapshot, reviewsSnapshot] =
+      await Promise.all([
+        statsRef.get(),
+
+        firestore
+          .collection(COMMUNITY_REVIEWS)
+          .where("status", "==", "approved")
+          .get()
+      ]);
+
+    const uniqueBrowserVisits = statsSnapshot.exists
+      ? Number(
+          statsSnapshot.data().uniqueBrowserVisits || 0
+        )
+      : 0;
+
+    const reviews = reviewsSnapshot.docs.map(doc => doc.data());
+
+    const totalReviews = reviews.length;
+
+    const averageRating = totalReviews
+      ? Number((
+          reviews.reduce(
+            (sum, review) => sum + Number(review.rating || 0),
+            0
+          ) / totalReviews
+        ).toFixed(1))
+      : 0;
+
+    res.set("Cache-Control", "no-store");
+
+    return res.json({
+      success: true,
+      uniqueBrowserVisits,
+      totalReviews,
+      averageRating
+    });
+
+  } catch (error) {
+    console.error("Community impact error:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      error: "Unable to load community impact."
+    });
+  }
+});
+
+// ------------------------------------------------------------
+// UNIQUE BROWSER VISITS
+// ------------------------------------------------------------
+
+app.post("/api/community/visit", async (req, res) => {
+  try {
+    if (!firebaseReady || !firestore) {
+      return res.status(503).json({
+        success: false,
+        error: "Community database unavailable."
+      });
+    }
+
+    const browserId = req.body.browserId;
+
+    if (!validBrowserId(browserId)) {
+      return res.status(400).json({
+        success: false,
+        error: "Invalid browser identifier."
+      });
+    }
+
+    const browserHash = crypto
+      .createHash("sha256")
+      .update(browserId)
+      .digest("hex");
+
+    if (!communityRateLimit(
+      `visit:${browserHash}`,
+      10,
+      60 * 60 * 1000
+    )) {
+      return res.status(429).json({
+        success: false,
+        error: "Visit requests temporarily limited."
+      });
+    }
+
+    const visitRef = firestore
+      .collection(COMMUNITY_VISITS)
+      .doc(browserHash);
+
+    const statsRef = firestore.doc(COMMUNITY_STATS_DOC);
+
+    const counted = await firestore.runTransaction(async tx => {
+      const visitSnapshot = await tx.get(visitRef);
+
+      if (visitSnapshot.exists) {
+        return false;
+      }
+
+      const statsSnapshot = await tx.get(statsRef);
+
+      const currentCount = statsSnapshot.exists
+        ? Number(
+            statsSnapshot.data().uniqueBrowserVisits || 0
+          )
+        : 0;
+
+      tx.create(visitRef, {
+        createdAt: FieldValue.serverTimestamp()
+      });
+
+      tx.set(statsRef, {
+        uniqueBrowserVisits: currentCount + 1,
+        updatedAt: FieldValue.serverTimestamp()
+      }, { merge: true });
+
+      return true;
+    });
+
+    return res.json({
+      success: true,
+      counted
+    });
+
+  } catch (error) {
+    console.error("Visit tracking error:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      error: "Unable to record visit."
+    });
+  }
+});
+
+// ------------------------------------------------------------
+// AUTOMATIC REVIEW SUBMISSION
+// ------------------------------------------------------------
+
+app.post(
+  "/api/community/reviews",
+  requireFirebaseAuth,
+  async (req, res) => {
+    try {
+      if (!firebaseReady || !firestore) {
+        return res.status(503).json({
+          success: false,
+          error: "Review database unavailable."
+        });
+      }
+
+      const rating = Number(req.body.rating);
+      const reviewText = safeString(req.body.text, 500);
+
+      if (
+        !Number.isInteger(rating) ||
+        rating < 1 ||
+        rating > 5
+      ) {
+        return res.status(400).json({
+          success: false,
+          error: "Rating must be between 1 and 5."
+        });
+      }
+
+      if (!communityRateLimit(
+        `review:${req.user.uid}`,
+        5,
+        60 * 60 * 1000
+      )) {
+        return res.status(429).json({
+          success: false,
+          error: "Too many review attempts. Try again later."
+        });
+      }
+
+      // Run automatic moderation before saving.
+      const moderation = moderateReview(reviewText);
+
+      if (!moderation.approved) {
+        return res.status(422).json({
+          success: false,
+          approved: false,
+          error: moderation.reason
+        });
+      }
+
+      const reviewRef = firestore
+        .collection(COMMUNITY_REVIEWS)
+        .doc(req.user.uid);
+
+      const reviewData = {
+        uid: req.user.uid,
+        displayName: safeString(
+          req.user.displayName,
+          60
+        ),
+        rating,
+        text: reviewText,
+
+        // Automatic approval happens on the server.
+        status: "approved",
+
+        moderation: {
+          method: "automatic-rule-based",
+          approved: true,
+          checkedAt: FieldValue.serverTimestamp()
+        },
+
+        createdAt: FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp()
+      };
+
+      await firestore.runTransaction(async tx => {
+        const existing = await tx.get(reviewRef);
+
+        if (existing.exists) {
+          const error = new Error(
+            "You have already submitted a review."
+          );
+
+          error.status = 409;
+          throw error;
+        }
+
+        tx.create(reviewRef, reviewData);
+      });
+
+      console.log(
+        `Review automatically approved for account: ${req.user.uid}`
+      );
+
+      return res.status(201).json({
+        success: true,
+        approved: true,
+        status: "approved",
+        message: "Your review has been automatically approved and is now public."
+      });
+
+    } catch (error) {
+      if (error.status === 409) {
+        return res.status(409).json({
+          success: false,
+          error: error.message
+        });
+      }
+
+      console.error("Review submission error:", error.message);
+
+      return res.status(500).json({
+        success: false,
+        error: "Unable to submit review."
+      });
+    }
+  }
+);
+
+// ------------------------------------------------------------
+// PUBLIC APPROVED REVIEWS
+// ------------------------------------------------------------
+
+app.get("/api/community/reviews", async (req, res) => {
+  try {
+    if (!firebaseReady || !firestore) {
+      return res.status(503).json({
+        success: false,
+        error: "Review database unavailable."
+      });
+    }
+
+    const snapshot = await firestore
+      .collection(COMMUNITY_REVIEWS)
+      .where("status", "==", "approved")
+      .limit(30)
+      .get();
+
+    const reviews = snapshot.docs.map(doc => {
+      const data = doc.data();
+
+      return {
+        displayName: safeString(data.displayName, 60),
+        rating: Number(data.rating || 0),
+        text: safeString(data.text, 500),
+        createdAt:
+          data.createdAt?.toDate?.()?.toISOString() || null
+      };
+    });
+
+    return res.json({
+      success: true,
+      reviews
+    });
+
+  } catch (error) {
+    console.error("Public reviews error:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      error: "Unable to load reviews."
+    });
+  }
+});
 
 // ============================================================
 // STATUS APIs
@@ -864,7 +1286,6 @@ app.post(
       }
 
       const analysis = await analyseWasteWithAI(req.file);
-
       const scanId = createId();
 
       store.scans[scanId] = {
@@ -978,9 +1399,7 @@ app.post(
       }
 
       const points = clamp(
-        safeNumber(
-          scan.analysis.potentialEcoPoints
-        ),
+        safeNumber(scan.analysis.potentialEcoPoints),
         5,
         25
       );
@@ -1003,10 +1422,7 @@ app.post(
       });
 
     } catch (error) {
-      console.error(
-        "Verification error:",
-        error.message
-      );
+      console.error("Verification error:", error.message);
 
       return res.status(error.status || 500).json({
         success: false,
@@ -1042,15 +1458,9 @@ app.post("/api/hotspots", (req, res) => {
       });
     }
 
-    const allowedSeverity = [
-      "Low",
-      "Medium",
-      "High"
-    ];
+    const allowedSeverity = ["Low", "Medium", "High"];
 
-    const severity = allowedSeverity.includes(
-      req.body.severity
-    )
+    const severity = allowedSeverity.includes(req.body.severity)
       ? req.body.severity
       : "Medium";
 
@@ -1070,10 +1480,7 @@ app.post("/api/hotspots", (req, res) => {
       title,
       location,
       severity,
-      description: safeString(
-        req.body.description,
-        500
-      ),
+      description: safeString(req.body.description, 500),
       lat: hasCoordinates ? lat : null,
       lon: hasCoordinates ? lon : null,
       createdAt: new Date().toISOString()
@@ -1082,7 +1489,6 @@ app.post("/api/hotspots", (req, res) => {
     const store = readStore();
 
     store.hotspots.push(hotspot);
-
     writeStore(store);
 
     res.status(201).json({
@@ -1100,7 +1506,6 @@ app.post("/api/hotspots", (req, res) => {
 
 app.delete("/api/hotspots/:id", (req, res) => {
   const store = readStore();
-
   const originalLength = store.hotspots.length;
 
   store.hotspots = store.hotspots.filter(
@@ -1139,10 +1544,7 @@ app.post("/api/marketplace", (req, res) => {
   try {
     const item = safeString(req.body.item, 120);
 
-    const quantity = safeNumber(
-      req.body.quantity,
-      0
-    );
+    const quantity = safeNumber(req.body.quantity, 0);
 
     const allowedCategories = [
       "Plastic",
@@ -1154,9 +1556,7 @@ app.post("/api/marketplace", (req, res) => {
       "Mixed"
     ];
 
-    const category = allowedCategories.includes(
-      req.body.category
-    )
+    const category = allowedCategories.includes(req.body.category)
       ? req.body.category
       : "Mixed";
 
@@ -1173,18 +1573,9 @@ app.post("/api/marketplace", (req, res) => {
       quantity,
       unit: safeString(req.body.unit, 30) || "kg",
       category,
-      description: safeString(
-        req.body.description,
-        500
-      ),
-      location: safeString(
-        req.body.location,
-        250
-      ),
-      contact: safeString(
-        req.body.contact,
-        120
-      ),
+      description: safeString(req.body.description, 500),
+      location: safeString(req.body.location, 250),
+      contact: safeString(req.body.contact, 120),
       status: "available",
       createdAt: new Date().toISOString()
     };
@@ -1192,7 +1583,6 @@ app.post("/api/marketplace", (req, res) => {
     const store = readStore();
 
     store.recyclerListings.push(listing);
-
     writeStore(store);
 
     res.status(201).json({
@@ -1245,17 +1635,13 @@ app.patch("/api/marketplace/:id", (req, res) => {
 app.delete("/api/marketplace/:id", (req, res) => {
   const store = readStore();
 
-  const originalLength =
-    store.recyclerListings.length;
+  const originalLength = store.recyclerListings.length;
 
-  store.recyclerListings =
-    store.recyclerListings.filter(
-      entry => entry.id !== req.params.id
-    );
+  store.recyclerListings = store.recyclerListings.filter(
+    entry => entry.id !== req.params.id
+  );
 
-  if (
-    store.recyclerListings.length === originalLength
-  ) {
+  if (store.recyclerListings.length === originalLength) {
     return res.status(404).json({
       success: false,
       error: "Listing not found."
@@ -1276,7 +1662,6 @@ app.delete("/api/marketplace/:id", (req, res) => {
 
 app.get("/api/server-stats", (req, res) => {
   const store = readStore();
-
   const scans = Object.values(store.scans);
 
   res.json({
@@ -1284,8 +1669,7 @@ app.get("/api/server-stats", (req, res) => {
     scans: scans.length,
     rewardedImages: store.verifiedHashes.length,
     hotspots: store.hotspots.length,
-    marketplaceListings:
-      store.recyclerListings.length
+    marketplaceListings: store.recyclerListings.length
   });
 });
 
@@ -1357,30 +1741,29 @@ ensureDataStore();
 app.listen(PORT, HOST, () => {
   console.log("");
   console.log("==========================================");
-  console.log("       ECOVISION BHARAT AI V3.5");
+  console.log("       ECOVISION BHARAT AI V3.7");
   console.log("==========================================");
 
-  console.log(`✓ Server running on port ${PORT}`);
-  console.log(`✓ Local: http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
+  console.log(`Local: http://localhost:${PORT}`);
 
   for (const address of getLanAddresses()) {
-    console.log(
-      `✓ LAN: http://${address}:${PORT}`
-    );
+    console.log(`LAN: http://${address}:${PORT}`);
   }
 
   console.log(
     GROQ_API_KEY
-      ? "✓ Groq API configured"
-      : "✗ Groq API not configured"
+      ? "Groq API configured"
+      : "Groq API not configured"
   );
 
   console.log(
     firebaseReady
-      ? "✓ Firebase connected"
-      : "✗ Firebase not connected"
+      ? "Firebase connected"
+      : "Firebase not connected"
   );
 
+  console.log("Automatic review moderation enabled");
   console.log("==========================================");
   console.log("");
 });
