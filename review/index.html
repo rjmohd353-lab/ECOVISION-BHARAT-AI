@@ -1,0 +1,1315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5faf5">
+
+  <title>Community Review Hub | EcoVision Bharat AI</title>
+
+  <meta name="description" content="Share your experience with EcoVision Bharat AI. Help build a cleaner and smarter India through your feedback.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #16834a;
+      --green-dark: #0d6136;
+      --green-light: #e9f7ee;
+      --bg: #f5f8f5;
+      --card: #ffffff;
+      --text: #17251c;
+      --muted: #718078;
+      --border: #e4ebe5;
+      --gold: #e5a82e;
+      --shadow: 0 12px 40px rgba(25, 65, 39, .07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    button, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .topbar {
+      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 43px;
+      height: 43px;
+      border-radius: 14px;
+      background: var(--green-light);
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+    }
+
+    .brand-name {
+      font-family: Outfit, sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .top-label {
+      color: var(--green);
+      background: var(--green-light);
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 68px 20px 65px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(56, 160, 94, .12), transparent 32%),
+        radial-gradient(circle at 85% 75%, rgba(56, 160, 94, .12), transparent 32%),
+        linear-gradient(135deg, #f0f9f1, #ffffff 55%, #eaf7ed);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--green-dark);
+      background: white;
+      border: 1px solid #d8eddd;
+      border-radius: 30px;
+      padding: 8px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: Outfit, sans-serif;
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.12;
+      letter-spacing: -1.8px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero p {
+      max-width: 610px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 1040px;
+      padding: 0 20px;
+      margin: -25px auto 60px;
+      position: relative;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      padding: 23px 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .stat-icon {
+      font-size: 23px;
+      margin-bottom: 7px;
+    }
+
+    .stat-value {
+      font-family: Outfit, sans-serif;
+      font-weight: 800;
+      font-size: 30px;
+      color: var(--green);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 21px;
+      padding: 29px;
+      margin-top: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      font-family: Outfit, sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .review-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 25px;
+    }
+
+    .rating-panel {
+      background: #f5faf6;
+      border: 1px solid #e3efe5;
+      border-radius: 17px;
+      padding: 23px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .rating-number {
+      font-family: Outfit, sans-serif;
+      font-size: 57px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stars-display {
+      color: var(--gold);
+      font-size: 24px;
+      letter-spacing: 3px;
+    }
+
+    .rating-caption {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .form-group {
+      margin-top: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    .star-picker {
+      display: flex;
+      gap: 7px;
+    }
+
+    .star-button {
+      border: none;
+      background: transparent;
+      color: #d7ded8;
+      font-size: 34px;
+      padding: 0;
+      transition: transform .15s, color .15s;
+    }
+
+    .star-button.active {
+      color: var(--gold);
+    }
+
+    .star-button:hover {
+      transform: scale(1.12);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 125px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      outline: none;
+      color: var(--text);
+      background: #fcfdfc;
+      font-size: 14px;
+      transition: border .2s;
+    }
+
+    textarea:focus {
+      border-color: var(--green);
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .primary-button {
+      width: 100%;
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      margin-top: 17px;
+      transition: .2s;
+    }
+
+    .primary-button:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .primary-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .google-button {
+      width: 100%;
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .google-button:hover {
+      background: #f7faf7;
+    }
+
+    .auth-status {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .message {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    .message.success {
+      display: block;
+      color: #126b39;
+      background: #eaf8ef;
+      border: 1px solid #ccebd5;
+    }
+
+    .message.error {
+      display: block;
+      color: #a52d2d;
+      background: #fff0f0;
+      border: 1px solid #f2d0d0;
+    }
+
+    .reviews-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .refresh-button {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .reviews-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 23px;
+    }
+
+    .review-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px;
+      background: #fff;
+      min-width: 0;
+    }
+
+    .review-card-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .avatar {
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      background: var(--green-light);
+      display: grid;
+      place-items: center;
+      color: var(--green-dark);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .review-date {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .review-stars {
+      color: var(--gold);
+      margin-top: 12px;
+      letter-spacing: 2px;
+      font-size: 16px;
+    }
+
+    .review-text {
+      font-size: 13px;
+      color: #526158;
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 35px 15px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+      font-size: 13px;
+    }
+
+    .empty-state .empty-icon {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 23px;
+    }
+
+    .how-card {
+      background: #f7faf7;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .how-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--green-light);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .how-card h3 {
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .how-card p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .privacy-note {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      background: white;
+    }
+
+    footer strong {
+      color: var(--green);
+    }
+
+    .loading {
+      opacity: .55;
+    }
+
+    @media(max-width: 700px) {
+      .hero {
+        padding: 55px 18px 55px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .stat-card {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: 14px;
+        padding: 15px;
+      }
+
+      .stat-icon {
+        margin: 0;
+      }
+
+      .stat-value {
+        font-size: 23px;
+      }
+
+      .stat-label {
+        margin: 0;
+      }
+
+      .review-layout,
+      .reviews-list {
+        grid-template-columns: 1fr;
+      }
+
+      .how-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 21px 17px;
+      }
+
+      .topbar {
+        padding: 12px 15px;
+      }
+
+      .brand-name {
+        font-size: 14px;
+      }
+
+      .top-label {
+        font-size: 10px;
+        padding: 6px 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🌱</div>
+      <div>
+        <div class="brand-name">EcoVision Bharat AI</div>
+        <div class="brand-sub">Turning Waste into Wealth</div>
+      </div>
+    </div>
+    <div class="top-label">COMMUNITY REVIEW HUB</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-tag">🌍 Your Voice. Our Greener Future.</div>
+
+    <h1>
+      Help Us Build a <span>Greener Tomorrow.</span>
+    </h1>
+
+    <p>
+      Your experience and honest feedback help us improve
+      EcoVision Bharat AI. Share your thoughts and become
+      a part of our sustainability journey.
+    </p>
+  </section>
+
+  <main class="container">
+
+    <!-- COMMUNITY STATISTICS -->
+
+    <section class="stats" aria-label="Community statistics">
+
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div>
+          <div class="stat-value" id="uniqueVisits">--</div>
+          <div class="stat-label">Unique Browser Visits</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">💬</div>
+        <div>
+          <div class="stat-value" id="totalReviews">--</div>
+          <div class="stat-label">Community Reviews</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div>
+          <div class="stat-value" id="averageRating">--</div>
+          <div class="stat-label">Average Rating</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- WRITE REVIEW -->
+
+    <section class="section" id="write-review">
+
+      <div>
+        <h2 class="section-heading">Share Your Experience</h2>
+        <p class="section-description">
+          We value honest feedback from every visitor.
+        </p>
+      </div>
+
+      <div class="review-layout">
+
+        <div class="rating-panel">
+          <div class="rating-number" id="ratingDisplay">--</div>
+          <div class="stars-display" id="ratingStars">☆☆☆☆☆</div>
+          <div class="rating-caption" id="ratingCaption">
+            Based on approved community reviews
+          </div>
+        </div>
+
+        <div>
+
+          <div class="form-group">
+            <label class="form-label">Your Rating</label>
+
+            <div class="star-picker" id="starPicker" role="group" aria-label="Choose a rating">
+              <button class="star-button" type="button" data-rating="1" aria-label="1 star">★</button>
+              <button class="star-button" type="button" data-rating="2" aria-label="2 stars">★</button>
+              <button class="star-button" type="button" data-rating="3" aria-label="3 stars">★</button>
+              <button class="star-button" type="button" data-rating="4" aria-label="4 stars">★</button>
+              <button class="star-button" type="button" data-rating="5" aria-label="5 stars">★</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reviewText">
+              Write Your Review
+            </label>
+
+            <textarea
+              id="reviewText"
+              maxlength="500"
+              placeholder="Tell us what you liked, what we can improve, or how EcoVision Bharat AI inspired you..."
+            ></textarea>
+
+            <div class="char-count">
+              <span id="charCount">0</span>/500 characters
+            </div>
+          </div>
+
+          <div id="authArea">
+            <button class="google-button" id="googleSignIn" type="button">
+              Continue with Google
+            </button>
+
+            <div class="auth-status" id="authStatus">
+              Sign in securely to submit your review.
+            </div>
+          </div>
+
+          <button class="primary-button" id="submitReview" type="button">
+            Submit My Review →
+          </button>
+
+          <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+
+        </div>
+      </div>
+
+      <p class="privacy-note">
+        🔒 Your review is associated with your signed-in account.
+        Only publicly approved reviews are displayed here.
+      </p>
+
+    </section>
+
+    <!-- PUBLIC REVIEWS -->
+
+    <section class="section" id="community-reviews">
+
+      <div class="reviews-header">
+        <div>
+          <h2 class="section-heading">Community Voices</h2>
+          <p class="section-description">
+            Honest experiences shared by our community.
+          </p>
+        </div>
+
+        <button class="refresh-button" id="refreshReviews" type="button">
+          ↻ Refresh Reviews
+        </button>
+      </div>
+
+      <div class="reviews-list" id="reviewsList">
+        <div class="empty-state">
+          <div class="empty-icon">⏳</div>
+          Loading community reviews...
+        </div>
+      </div>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="section">
+
+      <h2 class="section-heading">How Reviews Work</h2>
+      <p class="section-description">
+        A simple and transparent feedback process.
+      </p>
+
+      <div class="how-grid">
+
+        <div class="how-card">
+          <div class="how-number">1</div>
+          <h3>Sign In Securely</h3>
+          <p>
+            Use your Google account to submit feedback.
+            One account can submit one review.
+          </p>
+        </div>
+
+        <div class="how-card">
+          <div class="how-number">2</div>
+          <h3>Share Your Experience</h3>
+          <p>
+            Select a star rating and write an honest,
+            meaningful review.
+          </p>
+        </div>
+
+        <div class="how-card">
+          <div class="how-number">3</div>
+          <h3>Automatic Moderation</h3>
+          <p>
+            Server-side checks screen submissions.
+            Reviews passing the checks become public.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>EcoVision Bharat AI</strong>
+    <p>Turning Waste into Wealth through AI, Innovation and Citizen Participation.</p>
+    <p style="margin-top:8px;">Building a cleaner and greener India 🇮🇳</p>
+  </footer>
+
+  <!-- Firebase Compat SDK -->
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Existing Firebase initialization and authentication -->
+
+  <script src="/firebase-client.js"></script>
+  <script src="/firebase-auth-ui.js"></script>
+
+  <script>
+    "use strict";
+
+    const API_BASE = "";
+
+    let selectedRating = 0;
+    let currentUser = null;
+    let submitting = false;
+
+    const $ = id => document.getElementById(id);
+
+    // --------------------------------------------------------
+    // SAFE MESSAGE HANDLING
+    // --------------------------------------------------------
+
+    function showMessage(message, type) {
+      const box = $("formMessage");
+
+      box.textContent = message;
+      box.className = "message " + type;
+    }
+
+    function clearMessage() {
+      const box = $("formMessage");
+
+      box.textContent = "";
+      box.className = "message";
+    }
+
+    function formatNumber(value) {
+      return Number(value || 0).toLocaleString("en-IN");
+    }
+
+    // --------------------------------------------------------
+    // BROWSER VISITOR ID
+    // --------------------------------------------------------
+
+    function getBrowserId() {
+      const key = "ecovision_community_browser_id";
+
+      let id = localStorage.getItem(key);
+
+      if (!id) {
+        id = crypto.randomUUID();
+        localStorage.setItem(key, id);
+      }
+
+      return id;
+    }
+
+    async function registerVisit() {
+      try {
+        await fetch(API_BASE + "/api/community/visit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            browserId: getBrowserId()
+          })
+        });
+      } catch (error) {
+        console.warn("Visit tracking unavailable:", error);
+      }
+    }
+
+    // --------------------------------------------------------
+    // COMMUNITY IMPACT
+    // --------------------------------------------------------
+
+    async function loadImpact() {
+      try {
+        const response = await fetch(
+          API_BASE + "/api/community/impact",
+          { cache: "no-store" }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error("Unable to load impact.");
+        }
+
+        $("uniqueVisits").textContent =
+          formatNumber(data.uniqueBrowserVisits);
+
+        $("totalReviews").textContent =
+          formatNumber(data.totalReviews);
+
+        const average = Number(data.averageRating || 0);
+
+        $("averageRating").textContent =
+          average ? average.toFixed(1) + "/5" : "N/A";
+
+        $("ratingDisplay").textContent =
+          average ? average.toFixed(1) : "N/A";
+
+        const rounded = Math.round(average);
+
+        $("ratingStars").textContent =
+          "★".repeat(rounded) + "☆".repeat(5 - rounded);
+
+        $("ratingCaption").textContent =
+          data.totalReviews
+            ? `Based on ${formatNumber(data.totalReviews)} approved reviews`
+            : "Be the first to share your feedback";
+
+      } catch (error) {
+        console.error("Impact loading error:", error);
+
+        $("uniqueVisits").textContent = "—";
+        $("totalReviews").textContent = "—";
+        $("averageRating").textContent = "—";
+      }
+    }
+
+    // --------------------------------------------------------
+    // PUBLIC REVIEWS
+    // --------------------------------------------------------
+
+    function formatDate(dateString) {
+      if (!dateString) return "Community member";
+
+      const date = new Date(dateString);
+
+      if (Number.isNaN(date.getTime())) {
+        return "Community member";
+      }
+
+      return date.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function renderReviews(reviews) {
+      const list = $("reviewsList");
+      list.replaceChildren();
+
+      if (!Array.isArray(reviews) || !reviews.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+
+        const icon = document.createElement("div");
+        icon.className = "empty-icon";
+        icon.textContent = "💬";
+
+        const text = document.createElement("p");
+        text.textContent =
+          "No approved reviews yet. Your feedback could be the first!";
+
+        empty.append(icon, text);
+        list.appendChild(empty);
+
+        return;
+      }
+
+      reviews.forEach(review => {
+        const card = document.createElement("article");
+        card.className = "review-card";
+
+        const top = document.createElement("div");
+        top.className = "review-card-top";
+
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+
+        const name = String(
+          review.displayName || "EcoVision Citizen"
+        );
+
+        avatar.textContent =
+          name.trim().charAt(0).toUpperCase() || "E";
+
+        const details = document.createElement("div");
+
+        const reviewer = document.createElement("div");
+        reviewer.className = "reviewer-name";
+        reviewer.textContent = name;
+
+        const date = document.createElement("div");
+        date.className = "review-date";
+        date.textContent = formatDate(review.createdAt);
+
+        details.append(reviewer, date);
+        top.append(avatar, details);
+
+        const stars = document.createElement("div");
+        stars.className = "review-stars";
+
+        const rating = Math.max(
+          0,
+          Math.min(5, Number(review.rating) || 0)
+        );
+
+        stars.textContent =
+          "★".repeat(rating) + "☆".repeat(5 - rating);
+
+        const text = document.createElement("p");
+        text.className = "review-text";
+        text.textContent = String(review.text || "");
+
+        card.append(top, stars, text);
+        list.appendChild(card);
+      });
+    }
+
+    async function loadReviews() {
+      const list = $("reviewsList");
+
+      list.classList.add("loading");
+
+      try {
+        const response = await fetch(
+          API_BASE + "/api/community/reviews",
+          { cache: "no-store" }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error("Unable to load reviews.");
+        }
+
+        renderReviews(data.reviews || []);
+
+      } catch (error) {
+        console.error("Reviews loading error:", error);
+
+        list.replaceChildren();
+
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent =
+          "Community reviews are temporarily unavailable. Please refresh.";
+
+        list.appendChild(empty);
+
+      } finally {
+        list.classList.remove("loading");
+      }
+    }
+
+    async function refreshCommunity() {
+      await Promise.all([
+        loadImpact(),
+        loadReviews()
+      ]);
+    }
+
+    // --------------------------------------------------------
+    // STAR RATING
+    // --------------------------------------------------------
+
+    function setRating(value) {
+      selectedRating = value;
+
+      document.querySelectorAll(".star-button").forEach(button => {
+        const rating = Number(button.dataset.rating);
+
+        button.classList.toggle(
+          "active",
+          rating <= selectedRating
+        );
+
+        button.setAttribute(
+          "aria-pressed",
+          rating === selectedRating ? "true" : "false"
+        );
+      });
+    }
+
+    document.querySelectorAll(".star-button").forEach(button => {
+      button.addEventListener("click", () => {
+        setRating(Number(button.dataset.rating));
+      });
+    });
+
+    // --------------------------------------------------------
+    // CHARACTER COUNTER
+    // --------------------------------------------------------
+
+    $("reviewText").addEventListener("input", event => {
+      $("charCount").textContent = event.target.value.length;
+    });
+
+    // --------------------------------------------------------
+    // FIREBASE AUTH STATE
+    // --------------------------------------------------------
+
+    function updateAuthUI(user) {
+      currentUser = user || null;
+
+      const status = $("authStatus");
+      const button = $("googleSignIn");
+
+      if (currentUser) {
+        status.textContent =
+          "Signed in as " +
+          (currentUser.displayName || currentUser.email || "EcoVision Citizen");
+
+        button.textContent = "Sign Out";
+
+      } else {
+        status.textContent =
+          "Sign in securely to submit your review.";
+
+        button.textContent = "Continue with Google";
+      }
+    }
+
+    function initializeAuth() {
+      if (
+        !window.firebase ||
+        !firebase.apps ||
+        !firebase.apps.length
+      ) {
+        $("authStatus").textContent =
+          "Firebase could not initialize. Please refresh the page.";
+
+        $("googleSignIn").disabled = true;
+        return;
+      }
+
+      firebase.auth().onAuthStateChanged(user => {
+        updateAuthUI(user);
+      });
+    }
+
+    $("googleSignIn").addEventListener("click", async () => {
+      try {
+        if (!window.firebase || !firebase.apps.length) {
+          throw new Error("Firebase is not initialized.");
+        }
+
+        if (currentUser) {
+          await firebase.auth().signOut();
+          updateAuthUI(null);
+          return;
+        }
+
+        const provider = new firebase.auth.GoogleAuthProvider();
+
+        provider.setCustomParameters({
+          prompt: "select_account"
+        });
+
+        await firebase.auth().signInWithPopup(provider);
+
+      } catch (error) {
+        console.error("Google authentication error:", error);
+
+        if (error.code === "auth/popup-blocked") {
+          showMessage(
+            "Your browser blocked the sign-in popup. Please allow popups and try again.",
+            "error"
+          );
+        } else {
+          showMessage(
+            error.message || "Unable to sign in. Please try again.",
+            "error"
+          );
+        }
+      }
+    });
+
+    // --------------------------------------------------------
+    // SUBMIT REVIEW
+    // --------------------------------------------------------
+
+    $("submitReview").addEventListener("click", async () => {
+      if (submitting) return;
+
+      clearMessage();
+
+      if (!selectedRating) {
+        showMessage(
+          "Please select a star rating first.",
+          "error"
+        );
+
+        return;
+      }
+
+      const text = $("reviewText").value.trim();
+
+      if (text.length < 15) {
+        showMessage(
+          "Please write a more detailed review (at least 15 characters).",
+          "error"
+        );
+
+        return;
+      }
+
+      if (!currentUser) {
+        showMessage(
+          "Please sign in with Google before submitting your review.",
+          "error"
+        );
+
+        $("googleSignIn").focus();
+        return;
+      }
+
+      submitting = true;
+
+      const submitButton = $("submitReview");
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting your review...";
+
+      try {
+        const token = await currentUser.getIdToken(true);
+
+        const response = await fetch(
+          API_BASE + "/api/community/reviews",
+          {
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + token
+            },
+
+            body: JSON.stringify({
+              rating: selectedRating,
+              text
+            })
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(
+            data.error || "Unable to submit your review."
+          );
+        }
+
+        showMessage(
+          data.message ||
+          "Your review has been submitted successfully.",
+          "success"
+        );
+
+        $("reviewText").value = "";
+        $("charCount").textContent = "0";
+
+        setRating(0);
+
+        await refreshCommunity();
+
+      } catch (error) {
+        console.error("Review submission error:", error);
+
+        showMessage(
+          error.message || "Something went wrong. Please try again.",
+          "error"
+        );
+
+      } finally {
+        submitting = false;
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit My Review →";
+      }
+    });
+
+    // --------------------------------------------------------
+    // REFRESH BUTTON
+    // --------------------------------------------------------
+
+    $("refreshReviews").addEventListener(
+      "click",
+      refreshCommunity
+    );
+
+    // --------------------------------------------------------
+    // PAGE VISIBILITY REFRESH
+    // --------------------------------------------------------
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        refreshCommunity();
+      }
+    });
+
+    // --------------------------------------------------------
+    // INITIALIZE
+    // --------------------------------------------------------
+
+    async function initializeReviewHub() {
+      initializeAuth();
+
+      await registerVisit();
+
+      await refreshCommunity();
+    }
+
+    initializeReviewHub();
+
+  </script>
+
+</body>
+</html>
